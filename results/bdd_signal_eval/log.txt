@@ -1,0 +1,87 @@
+### part2/1_detect
+yolov8x.pt|1|raw boxes: 33  conf>=0.25: 8
+yolov8x.pt|1|enh boxes: 34  conf>=0.25: 8
+yolov8x.pt|2|raw boxes: 46  conf>=0.25: 8
+yolov8x.pt|2|enh boxes: 45  conf>=0.25: 10
+yolov8x.pt|3|raw boxes: 27  conf>=0.25: 9
+yolov8x.pt|3|enh boxes: 35  conf>=0.25: 9
+yolov8x.pt|4|raw boxes: 35  conf>=0.25: 14
+yolov8x.pt|4|enh boxes: 35  conf>=0.25: 10
+yolov8x.pt|5|raw boxes: 15  conf>=0.25: 5
+yolov8x.pt|5|enh boxes: 27  conf>=0.25: 3
+yolo11x.pt|1|raw boxes: 26  conf>=0.25: 4
+yolo11x.pt|1|enh boxes: 30  conf>=0.25: 8
+yolo11x.pt|2|raw boxes: 24  conf>=0.25: 5
+yolo11x.pt|2|enh boxes: 42  conf>=0.25: 5
+yolo11x.pt|3|raw boxes: 25  conf>=0.25: 7
+yolo11x.pt|3|enh boxes: 30  conf>=0.25: 8
+yolo11x.pt|4|raw boxes: 32  conf>=0.25: 9
+yolo11x.pt|4|enh boxes: 40  conf>=0.25: 8
+yolo11x.pt|5|raw boxes: 14  conf>=0.25: 5
+yolo11x.pt|5|enh boxes: 20  conf>=0.25: 5
+### part2/2_candidates
+52 candidates
+contact sheet saved
+### part2/3_analyze
+N lights 46 {'red': 33, 'green': 7, 'ped': 6}
+
+== Colour (mean over lights)
+red   n=33 D=0.289 (median 0.299, max 0.422) sat 0.65->0.43  any>=.95 0.22->0.38  all>=.95 0.02->0.07
+green n= 7 D=0.103 (median 0.101, max 0.142) sat 0.60->0.44  any>=.95 0.25->0.31  all>=.95 0.02->0.04
+ped   n= 6 D=0.208 (median 0.234, max 0.251) sat 0.48->0.21  any>=.95 0.32->0.44  all>=.95 0.01->0.22
+all   n=46 D=0.250 (median 0.250, max 0.422) sat 0.62->0.41  any>=.95 0.24->0.38  all>=.95 0.02->0.09
+
+== Detection (vehicle signals, n=40)
+yolov8: recall@0.25 88%->75%  recall@0.05 95%->100%  mean conf 0.415->0.403  conf dropped on 45% of lights
+   red: mean conf 0.430->0.395, recall@0.25 91%->73%
+   green: mean conf 0.344->0.438, recall@0.25 71%->86%
+yolo11: recall@0.25 68%->70%  recall@0.05 100%->100%  mean conf 0.359->0.307  conf dropped on 68% of lights
+   red: mean conf 0.353->0.300, recall@0.25 64%->64%
+   green: mean conf 0.390->0.338, recall@0.25 86%->100%
+
+== Classification (vehicle signals, HSV rule)
+sat thr 0.25: accuracy 98%->35%  flipped (right->wrong) 25  fixed 0
+   red: 97%->21%  enhanced errors: [(3, 'other'), (11, 'other'), (14, 'other'), (16, 'other'), (18, 'other'), (24, 'other'), (25, 'other'), (26, 'other'), (27, 'other'), (28, 'other'), (29, 'other'), (32, 'other'), (33, 'other'), (34, 'other'), (35, 'amber'), (37, 'other'), (39, 'other'), (40, 'other'), (41, 'other'), (42, 'other'), (43, 'other'), (44, 'other'), (45, 'other'), (46, 'other'), (47, 'other'), (49, 'other')]
+   green: 100%->100%  enhanced errors: []
+sat thr 0.35: accuracy 98%->32%  flipped (right->wrong) 26  fixed 0
+   red: 97%->18%  enhanced errors: [(3, 'other'), (11, 'other'), (14, 'other'), (16, 'other'), (18, 'other'), (24, 'other'), (25, 'other'), (26, 'other'), (27, 'other'), (28, 'other'), (29, 'other'), (30, 'other'), (32, 'other'), (33, 'other'), (34, 'other'), (35, 'amber'), (37, 'other'), (39, 'other'), (40, 'other'), (41, 'other'), (42, 'other'), (43, 'other'), (44, 'other'), (45, 'other'), (46, 'other'), (47, 'other'), (49, 'other')]
+   green: 100%->100%  enhanced errors: []
+
+== Hue shift (mean hue of mask, degrees)
+red: mean shift -21.3°  range [-27,+6]
+green: mean shift +9.0°  range [+3,+22]
+ped: mean shift -23.8°  range [-43,-17]
+
+== Does D predict degradation? (Spearman, vehicle signals)
+D vs conf change (yolov8): rho=-0.15 p=0.366
+D vs conf change (yolo11): rho=+0.02 p=0.913
+D for correctly vs wrongly classified (thr .35): 0.164 vs 0.301, Mann-Whitney p=0.000
+D vs saturation loss: rho=+0.16
+### part2/4_confusion_matrix
+saturation thr 0.25, raw: accuracy 98%
+   true\pred    red  amber  green  other  white
+   red           32      1      0      0      0
+   green          0      0      7      0      0
+saturation thr 0.25, enh: accuracy 35%
+   true\pred    red  amber  green  other  white
+   red            7      1      0     25      0
+   green          0      0      7      0      0
+saturation thr 0.35, raw: accuracy 98%
+   true\pred    red  amber  green  other  white
+   red           32      1      0      0      0
+   green          0      0      7      0      0
+saturation thr 0.35, enh: accuracy 32%
+   true\pred    red  amber  green  other  white
+   red            6      1      0     26      0
+   green          0      0      7      0      0
+### part2/5_boundary_check
+red hue raw: median 349, range [-29,40]
+red hue enh: median 328, range [-45,46]
+red band starting at 330 deg: raw 97%  enh 15%
+red band starting at 320 deg: raw 97%  enh 94%
+red band starting at 310 deg: raw 97%  enh 97%
+red band starting at 300 deg: raw 97%  enh 97%
+nearest-prototype accuracy raw: 98%
+nearest-prototype accuracy enh: 98%
+### part2/6_figures
+ok

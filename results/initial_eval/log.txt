@@ -1,0 +1,48 @@
+### part1/align
+best correlation 0.761 at dx=997, dy=0
+### part1/measure
+Amber signal (left, x~583)     frac=0.5 |S|=242 peak=1.00 D=0.2029 chiX=[0.474 0.35  0.176] chiY=[0.385 0.339 0.275] S 0.606->0.279 any>=.95 0.32->0.38 all>=.95 0.00->0.03
+Amber signal (left, x~583)     frac=0.7 |S|=152 peak=1.00 D=0.1704 chiX=[0.441 0.36  0.2  ] chiY=[0.374 0.342 0.284] S 0.526->0.235 any>=.95 0.51->0.60 all>=.95 0.00->0.05
+Amber signal (right, x~691)    frac=0.5 |S|=190 peak=1.00 D=0.1626 chiX=[0.437 0.347 0.216] chiY=[0.369 0.335 0.296] S 0.486->0.195 any>=.95 0.31->0.35 all>=.95 0.00->0.06
+Amber signal (right, x~691)    frac=0.7 |S|=114 peak=1.00 D=0.1264 chiX=[0.409 0.353 0.238] chiY=[0.361 0.338 0.301] S 0.401->0.164 any>=.95 0.52->0.58 all>=.95 0.00->0.10
+Red ped. hand (x~878)          frac=0.5 |S|=140 peak=1.00 D=0.3022 chiX=[0.569 0.191 0.24 ] chiY=[0.418 0.254 0.328] S 0.655->0.386 any>=.95 0.19->0.39 all>=.95 0.00->0.00
+Red ped. hand (x~878)          frac=0.7 |S|=104 peak=1.00 D=0.3006 chiX=[0.568 0.188 0.244] chiY=[0.418 0.252 0.33 ] S 0.662->0.393 any>=.95 0.25->0.53 all>=.95 0.00->0.00
+Distant red (x~519)            frac=0.5 |S|=168 peak=1.00 D=0.1824 chiX=[0.471 0.294 0.235] chiY=[0.381 0.304 0.314] S 0.489->0.203 any>=.95 0.17->0.23 all>=.95 0.00->0.05
+Distant red (x~519)            frac=0.7 |S|= 67 peak=1.00 D=0.1313 chiX=[0.431 0.31  0.259] chiY=[0.369 0.313 0.318] S 0.384->0.149 any>=.95 0.43->0.58 all>=.95 0.00->0.13
+Distant red (x~763)            frac=0.5 |S|= 43 peak=0.89 D=0.1514 chiX=[0.433 0.29  0.277] chiY=[0.357 0.314 0.328] S 0.334->0.122 any>=.95 0.00->0.26 all>=.95 0.00->0.00
+Distant red (x~763)            frac=0.7 |S|= 15 peak=0.89 D=0.2102 chiX=[0.472 0.272 0.256] chiY=[0.367 0.312 0.322] S 0.452->0.148 any>=.95 0.00->0.73 all>=.95 0.00->0.00
+### part1/hue_contrast
+Amber signal (left, x~583)   raw meanRGB [202. 158.  86.] hue 37 deg  S 0.57  lamp/bg V ratio 2.55
+Amber signal (left, x~583)   enh meanRGB [227. 202. 165.] hue 36 deg  S 0.27  lamp/bg V ratio 1.43
+Amber signal (right, x~691)  raw meanRGB [198. 165. 108.] hue 38 deg  S 0.45  lamp/bg V ratio 2.54
+Amber signal (right, x~691)  enh meanRGB [224. 205. 182.] hue 32 deg  S 0.19  lamp/bg V ratio 1.41
+Red ped. hand (x~878)        raw meanRGB [204.  70.  88.] hue 352 deg  S 0.66  lamp/bg V ratio 3.45
+Red ped. hand (x~878)        enh meanRGB [234. 144. 185.] hue 333 deg  S 0.39  lamp/bg V ratio 1.61
+### part1/classify
+--- saturation threshold 0.25
+Amber signal (left, x~583)     gt=amber | raw: amber        82% vote amber | enh: amber        67% vote amber | OK
+Amber signal (right, x~691)    gt=amber | raw: amber        76% vote amber | enh: amber        21% vote amber | OK
+Red ped. hand (x~878)          gt=red   | raw: red         100% vote red | enh: red          74% vote red | OK
+Distant red (x~519)            gt=red   | raw: red          57% vote red | enh: red          35% vote red | OK
+Distant red (x~763)            gt=red   | raw: red          58% vote red | enh: white/unlit   0% vote red | FLIPPED
+--- saturation threshold 0.35
+Amber signal (left, x~583)     gt=amber | raw: amber        82% vote amber | enh: amber        21% vote amber | OK
+Amber signal (right, x~691)    gt=amber | raw: amber        73% vote amber | enh: amber         5% vote amber | OK
+Red ped. hand (x~878)          gt=red   | raw: red          99% vote red | enh: red          59% vote red | OK
+Distant red (x~519)            gt=red   | raw: red          57% vote red | enh: white/unlit   0% vote red | FLIPPED
+Distant red (x~763)            gt=red   | raw: red          56% vote red | enh: white/unlit   0% vote red | FLIPPED
+### part1/split_panels
+saved panel_raw.png and panel_enh.png to /home/user/midterm_code/results/part1
+### part1/detect
+== yolov8x.pt imgsz=640
+  panel_raw.png  total= 6 (conf>=.25:  0)  Amber signal:0.07  Amber signal:--  Red ped. hand:0.23  Distant red:0.20  Distant red:0.17
+  panel_enh.png  total= 4 (conf>=.25:  0)  Amber signal:--  Amber signal:0.07  Red ped. hand:--  Distant red:0.08  Distant red:--
+== yolov8x.pt imgsz=1280
+  panel_raw.png  total= 7 (conf>=.25:  2)  Amber signal:0.09  Amber signal:--  Red ped. hand:0.30  Distant red:0.20  Distant red:0.30
+  panel_enh.png  total= 3 (conf>=.25:  0)  Amber signal:0.07  Amber signal:--  Red ped. hand:--  Distant red:0.11  Distant red:--
+== yolo11x.pt imgsz=640
+  panel_raw.png  total= 8 (conf>=.25:  0)  Amber signal:0.08  Amber signal:--  Red ped. hand:0.21  Distant red:0.17  Distant red:0.14
+  panel_enh.png  total= 1 (conf>=.25:  0)  Amber signal:--  Amber signal:--  Red ped. hand:--  Distant red:--  Distant red:--
+== yolo11x.pt imgsz=1280
+  panel_raw.png  total= 6 (conf>=.25:  1)  Amber signal:0.05  Amber signal:--  Red ped. hand:0.34  Distant red:0.11  Distant red:0.18
+  panel_enh.png  total= 1 (conf>=.25:  0)  Amber signal:--  Amber signal:--  Red ped. hand:--  Distant red:0.09  Distant red:--

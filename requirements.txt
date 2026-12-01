@@ -1,0 +1,9 @@
+torch>=2.0
+torchvision>=0.15
+numpy
+Pillow>=9.1
+scikit-image>=0.19
+pytest
+# optional: only for the sklearn cross-check in tests, and download_bdd100k.py
+scikit-learn
+huggingface_hub

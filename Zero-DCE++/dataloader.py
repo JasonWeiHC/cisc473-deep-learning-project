@@ -18,7 +18,8 @@ def populate_train_list(lowlight_images_path):
 
 
 
-	image_list_lowlight = glob.glob(lowlight_images_path + "*.jpg")
+	# sorted(): glob order depends on the filesystem, which made seeded shuffles differ between machines
+	image_list_lowlight = sorted(glob.glob(os.path.join(lowlight_images_path, "*.jpg")))
 
 	train_list = image_list_lowlight
 
@@ -45,7 +46,7 @@ class lowlight_loader(data.Dataset):
 
 		data_lowlight_path = self.data_list[index]
 		
-		data_lowlight = Image.open(data_lowlight_path)
+		data_lowlight = Image.open(data_lowlight_path).convert("RGB")
 		
 		# data_lowlight = data_lowlight.resize((self.size,self.size), Image.ANTIALIAS) # THIS BUGGED OUT
 		data_lowlight = data_lowlight.resize((self.size, self.size), Image.Resampling.LANCZOS)

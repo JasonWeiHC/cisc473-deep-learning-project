@@ -92,7 +92,10 @@ def train(config):
 				print("Loss at iteration", iteration+1, ":", loss.item())
 			if ((iteration+1) % config.snapshot_iter) == 0:
 				
-				torch.save(DCE_net.state_dict(), config.snapshots_folder + "Epoch" + str(epoch) + '.pth') 		
+				torch.save(DCE_net.state_dict(), os.path.join(config.snapshots_folder, "Epoch" + str(epoch) + '.pth'))
+
+		# Save again when the epoch ends, so the last iterations are not lost.
+		torch.save(DCE_net.state_dict(), os.path.join(config.snapshots_folder, "Epoch" + str(epoch) + '.pth'))
 
 
 
@@ -115,13 +118,14 @@ if __name__ == "__main__":
 	parser.add_argument('--snapshot_iter', type=int, default=10)
 	parser.add_argument('--scale_factor', type=int, default=1)
 	parser.add_argument('--snapshots_folder', type=str, default="snapshots_Zero_DCE++/")
-	parser.add_argument('--load_pretrain', type=bool, default= False)
+	# type=bool treated any non-empty string, including "False", as True
+	parser.add_argument('--load_pretrain', action='store_true')
 	parser.add_argument('--pretrain_dir', type=str, default= "snapshots_Zero_DCE++/Epoch99.pth")
 
 	config = parser.parse_args()
 
 	if not os.path.exists(config.snapshots_folder):
-		os.mkdir(config.snapshots_folder)
+		os.makedirs(config.snapshots_folder)
 
 
 	train(config)

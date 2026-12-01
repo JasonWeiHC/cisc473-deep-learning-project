@@ -1,6 +1,6 @@
 # Evaluation results
 
-Mean ± sample std across seeds. Raw has no seeds.
+Mean across seeds. Raw has no seeds.
 
 ### Visibility and image quality
 

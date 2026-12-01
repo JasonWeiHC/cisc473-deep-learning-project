@@ -105,5 +105,3 @@ Mean across seeds. Raw has no seeds.
 | red | 18.0 | 1.0 | 10.0 | 0.0 |
 | yellow | 1.0 | 0.0 | 1.0 | 0.0 |
 | green | 2.0 | 2.0 | 33.0 | 0.0 |
-
-Note: chroma shift is also what the `signal` variant is trained to minimise, so judge it together with hue shift, washed-out rate and classification. Raw has zero shift by definition.

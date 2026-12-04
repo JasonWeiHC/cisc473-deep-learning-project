@@ -1,0 +1,47 @@
+{
+ "selected_lambda": 10,
+ "criterion": "max mean val macro-F1 (CNN-robust) s.t. val mean luminance >= released Zero-DCE++; ties -> smaller lambda",
+ "official_mean_lum": 0.38243548286457857,
+ "rows": {
+  "0": {
+   "macro_f1": 0.8363335548300269,
+   "macro_f1_std": 0.0003610220693450143,
+   "dc": 0.149674450881515,
+   "mean_lum": 0.5834268798430761,
+   "n": 3,
+   "enhances": true
+  },
+  "1": {
+   "macro_f1": 0.8330173940158035,
+   "macro_f1_std": 0.001610945600353469,
+   "dc": 0.1416730282405996,
+   "mean_lum": 0.5851394081446859,
+   "n": 3,
+   "enhances": true
+  },
+  "5": {
+   "macro_f1": 0.8406455014169808,
+   "macro_f1_std": 0.0017712512384420146,
+   "dc": 0.10351428569243996,
+   "mean_lum": 0.5299707223806117,
+   "n": 3,
+   "enhances": true
+  },
+  "10": {
+   "macro_f1": 0.8511715123684794,
+   "macro_f1_std": 0.000298381696520006,
+   "dc": 0.05759032655792696,
+   "mean_lum": 0.4442655544645257,
+   "n": 3,
+   "enhances": true
+  },
+  "50": {
+   "macro_f1": 0.872147510478988,
+   "macro_f1_std": 0.00031866888243842206,
+   "dc": 0.002019432066516532,
+   "mean_lum": 0.13630235617049036,
+   "n": 2,
+   "enhances": false
+  }
+ }
+}

@@ -1,0 +1,31 @@
+# Every enhancer run in the final experiments (27 runs). One line = arguments of final/train.py.
+# lambda sweep (lambda=0 is the fine-tuned baseline B); lambda=50 collapses to the identity, so 2 seeds only
+--variant none --seed 1
+--variant none --seed 2
+--variant none --seed 3
+--variant sig --lam 10 --seed 1
+--variant sig --lam 10 --seed 2
+--variant sig --lam 10 --seed 3
+--variant sig --lam 1 --seed 1
+--variant sig --lam 1 --seed 2
+--variant sig --lam 1 --seed 3
+--variant sig --lam 5 --seed 1
+--variant sig --lam 5 --seed 2
+--variant sig --lam 5 --seed 3
+--variant sig --lam 50 --seed 1
+--variant sig --lam 50 --seed 2
+# brightness-matched control: lambda=0 with a lower exposure target
+--variant none --exp_target 0.45 --seed 1
+--variant none --exp_target 0.45 --seed 2
+--variant none --exp_target 0.45 --seed 3
+--variant none --exp_target 0.5 --seed 1
+# loss ablations at the selected lambda
+--variant sig_box --lam 10 --seed 1
+--variant sig_box --lam 10 --seed 2
+--variant sig_box --lam 10 --seed 3
+--variant angle --lam 10 --seed 1
+--variant angle --lam 10 --seed 2
+--variant angle --lam 10 --seed 3
+--variant global --lam 10 --seed 1
+--variant global --lam 10 --seed 2
+--variant global --lam 10 --seed 3
